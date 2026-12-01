@@ -2,6 +2,44 @@
 (async function(){
   const track=document.querySelector('.feature-track');
   if(!track)return;
+  // V6.46: one source of truth for galleries, covers, and featured artwork.
+  // Serve via Live Server / Cloudflare Pages (fetch does not work from file://).
+  let data;
+  try {
+    const response=await fetch('portfolio-data.json',{cache:'no-cache'});
+    if(!response.ok)throw new Error(`HTTP ${response.status}`);
+    data=await response.json();
+    if(!data.collections||!data.covers||!Array.isArray(data.featured)||!data.featured.length)throw new Error('Invalid portfolio data');
+  } catch(error) {
+    console.error('Portfolio data failed to load:',error);
+    const notice=document.createElement('p');
+    notice.textContent='Portfolio artwork could not load. Please refresh the page.';
+    notice.setAttribute('role','alert');
+    track.parentElement.append(notice);
+    return;
+  }
+  // Render carousel, navigation dots, thumbnails, and collection covers from JSON.
+  const dots=document.querySelector('.feature-dots');
+  const thumbs=document.querySelector('.featured-thumbnails');
+  track.replaceChildren();dots.replaceChildren();thumbs.replaceChildren();
+  const labels=new Map();
+  Object.values(data.collections).forEach(items=>items.forEach(([src,label])=>labels.set(src,label)));
+  data.featured.forEach((src,i)=>{
+    const label=labels.get(src)||src.split('/').pop().replace(/\.[^.]+$/,'').replace(/[-_]/g,' ');
+    const slide=document.createElement('div');slide.className='feature-slide'+(i===0?' is-active':'');
+    slide.dataset.slide=String(i);slide.setAttribute('aria-hidden',String(i!==0));
+    const img=document.createElement('img');img.src=src;img.alt=label;img.loading=i===0?'eager':'lazy';img.fetchPriority=i===0?'high':'auto';slide.append(img);track.append(slide);
+    const dot=document.createElement('button');dot.className='feature-dot'+(i===0?' active':'');dot.dataset.dot=String(i);dot.type='button';dot.setAttribute('aria-label',`Show ${label}`);dot.setAttribute('aria-current',String(i===0));dots.append(dot);
+    const thumb=document.createElement('button');thumb.className='featured-thumb'+(i===0?' selected':'');thumb.dataset.feature=String(i);thumb.type='button';thumb.setAttribute('aria-label',`View ${label}`);
+    const preview=document.createElement('img');preview.src=src;preview.alt='';preview.loading='lazy';thumb.append(preview);thumbs.append(thumb);
+  });
+  document.querySelectorAll('.project-card[data-open]').forEach(card=>{
+    const cover=data.covers[card.dataset.open];if(!cover)return;
+    const image=card.querySelector('.project-image img');if(image)image.src=cover[2];
+    const title=card.querySelector('.project-info > span');
+    if(title){title.replaceChildren(document.createTextNode(cover[0]));if(card.dataset.open.startsWith('client-')){const small=document.createElement('small');small.textContent=cover[1];title.append(small)}}
+    card.setAttribute('aria-label',`View ${cover[0]} ${cover[1]}`);
+  });
   // Randomize the ten featured works once per page load, keeping the
   // large slides, pagination dots and thumbnail buttons in the same order.
   const initialSlides=[...track.querySelectorAll('.feature-slide')];
@@ -93,7 +131,7 @@
   document.querySelectorAll('[data-dot]').forEach(b=>b.addEventListener('click',()=>jump(Number(b.dataset.dot))));
   document.querySelectorAll('[data-feature]').forEach(b=>b.addEventListener('click',()=>{jump(Number(b.dataset.feature));document.getElementById('featured-work')?.scrollIntoView({behavior:'smooth',block:'start'})}));
   renderSelection();setPosition(false);
-  const data={"collections":{"client-2026":[["assets/art/halloween-gameweek-2026.png","Halloween Gameweek 2026"],["assets/art/homecoming-gameweek-2026.jpg","homecoming gameweek 2026"],["assets/art/st olaf gameday 2026.png","St. Olaf Gameday 2026"],["assets/art/concordia-gameweek-2026.jpg","Concordia Gameweek 2026"],["assets/art/halloween-gameday-2026.jpg","halloween gameday 2026"],["assets/art/sju-gameweek-2026.jpg","SJU Gameweek 2026"],["assets/art/crown-gameweek-2026.jpg","Crown Gameweek 2026"],["assets/art/bethel-gameweek-copy.jpg","bethel gameweek copy"],["assets/art/homecoming-gameday-2026.jpg","homecoming gameday 2026"],["assets/art/good-luck-2026.jpg","Good Luck 2026"],["assets/art/carleton-gameweek-2026.jpg","Carleton Gameweek 2026"],["assets/art/new-visit-copy.jpg","new visit copy"],["assets/art/concordia-gameday-2026.jpg","Concordia Gameday 2026"],["assets/art/sju-gameday-2026.jpg","SJU Gameday 2026"],["assets/art/bucket-history-2026.jpg","Bucket History 2026"],["assets/art/olaf-gameweek-2026.png","Olaf Gameweek 2026"],["assets/art/bethel-gameday-copy.jpg","bethel gameday copy"],["assets/art/carleton-gameday-2026.png","Carleton Gameday 2026"],["assets/art/committed-graphic-2026.jpg","Committed Graphic 2026"],["assets/art/gustavus-gameweek-2026.png","Gustavus Gameweek 2026"],["assets/art/gustavus-gameday-2026.png","gustavus gameday 2026"],["assets/art/hammer-week-v6.png","Hammer Week"],["assets/art/augsburg-gameday-v6.jpg","Augsburg Gameday"],["assets/art/captain-spotlight-2026.jpg","Captain Spotlight 2026"],["assets/art/winter-visit-copy.jpg","winter visit copy"],["assets/art/crown-gameday-2026.jpg","Crown Gameday 2026"]],"client-2025":[["assets/art/gustavus-gameweek-2025.jpg","Gustavus Gameweek 2025"],["assets/art/halloween-gameweek-2025.jpg","Halloween Gameweek 2025"],["assets/art/carleton-gameday-2025.jpg","Carleton Gameday 2025"],["assets/art/olaf-gameday-2025.jpg","Olaf Gameday 2025"],["assets/art/augsburg-gameday-2025.jpg","Augsburg Gameday 2025"],["assets/art/augsburg-gameweek-2025.jpg","Augsburg Gameweek 2025"],["assets/art/halloween-gameday-2025.jpg","Halloween Gameday 2025"],["assets/art/carleton-gameweek-2025.jpg","Carleton Gameweek 2025"],["assets/art/gustavus-gameday-2025.jpg","gustavus gameday 2025"],["assets/art/bethel-gameday-graphic-copy.jpg","bethel gameday graphic copy"]],"sport-basketball":[["assets/art/kyrie-irving.png","Kyrie Irving"],["assets/art/brunson-copy-2.jpg","brunson copy 2"],["assets/art/final-decision-lebron.jpg","Final Decision Lebron"],["assets/art/kobe-bryant.jpg","Kobe Bryant"],["assets/art/jordan-poster.jpg","Jordan Poster"],["assets/art/allen-iverson.jpg","Allen Iverson"]],"sport-football":[["assets/art/jamarr-v6.png","Ja'Marr"],["assets/art/ps2.jpg","PS2"],["assets/art/jeremiah-smith.jpg","Jeremiah Smith"],["assets/art/lamar-jackson.jpg","Lamar Jackson"],["assets/art/jsn.jpg","JSN"],["assets/art/ceedee-v6.png","CeeDee"]],"sport-baseball":[["assets/art/francisco-lindor.png","Francisco"],["assets/art/shohei-ohtani.jpg","Shohei Ohtani"]],"sport-motorsport":[["assets/art/hamilton-1-copy.jpg","hamilton 1 copy"]],"sport-soccer":[["assets/art/wc-final.jpg","WC Final"],["assets/art/jose-quinones.jpg","Jose Quinones"]]},"covers":{"client-2026":["Hamline Football","2026","assets/art/halloween-gameweek-2026.png"],"client-2025":["Hamline Football","2025","assets/art/gustavus-gameweek-2025.jpg"],"sport-basketball":["Basketball","Personal projects","assets/art/kyrie-irving.png"],"sport-football":["Football","Personal projects","assets/art/jamarr-v6.png"],"sport-baseball":["Baseball","Personal projects","assets/art/francisco-lindor.png"],"sport-motorsport":["Motorsport","Personal projects","assets/art/hamilton-1-copy.jpg"],"sport-soccer":["Soccer","Personal projects","assets/art/wc-final.jpg"]},"featured":["assets/art/final-decision-lebron.jpg","assets/art/jamarr-v6.png","assets/art/kyrie-irving.png","assets/art/ceedee-v6.png","assets/art/jordan-poster.jpg","assets/art/halloween-gameweek-2026.png","assets/art/bucket-history-2026.jpg","assets/art/homecoming-gameweek-2026.jpg","assets/art/sju-gameday-2026.jpg","assets/art/francisco-lindor.png"]};
+  // Portfolio data is loaded once from portfolio-data.json above.
   const collections=$('collections'),detail=$('collection-view'),feature=document.querySelector('.feature-section');
   function openCollection(key){
     const items=data.collections[key];if(!items)return;
@@ -147,13 +185,14 @@
 
 (function(){
   const cursor=document.querySelector('.custom-cursor');
-  if(!cursor || !window.matchMedia('(hover:hover) and (pointer:fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  document.documentElement.classList.add('has-custom-cursor');
+  if(!cursor || window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  // Activate only after actual mouse input, including on Windows hybrid devices.
+  const root=document.documentElement;
   let x=-100,y=-100,cx=-100,cy=-100;
   function animate(){cx+=(x-cx)*.36;cy+=(y-cy)*.36;cursor.style.transform=`translate3d(${cx}px,${cy}px,0) translate(-50%,-50%)`;requestAnimationFrame(animate)}
-  document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;cursor.classList.add('visible');const target=e.target.closest('button,a');cursor.classList.toggle('on-control',!!target);cursor.classList.toggle('on-project',!!e.target.closest('.project-card,.art-tile,.featured-thumb,.hero-arrow,.feature-dot,.nav-bubble a'))});
+  document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;root.classList.add('has-custom-cursor');x=e.clientX;y=e.clientY;cursor.classList.add('visible');const target=e.target.closest('button,a');cursor.classList.toggle('on-control',!!target);cursor.classList.toggle('on-project',!!e.target.closest('.project-card,.art-tile,.featured-thumb,.hero-arrow,.feature-dot,.nav-bubble a'))});
   document.addEventListener('pointerleave',()=>cursor.classList.remove('visible'));
-  document.addEventListener('pointerdown',()=>cursor.classList.add('pressed'));
+  document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){root.classList.remove('has-custom-cursor');cursor.classList.remove('visible','pressed');return;}if(e.pointerType==='mouse')cursor.classList.add('pressed')});
   document.addEventListener('pointerup',()=>cursor.classList.remove('pressed'));
   requestAnimationFrame(animate);
 })();
