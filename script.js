@@ -200,8 +200,13 @@
   window.addEventListener('scroll',updatePortfolioActive,{passive:true});
   window.addEventListener('resize',updatePortfolioActive);
   requestAnimationFrame(updatePortfolioActive);
-  function showLightbox(i){if($('lightbox').hidden)lightReturn=document.activeElement;lightIndex=(i+art.length)%art.length;$('lightbox-image').src=art[lightIndex][0];$('lightbox-image').alt=art[lightIndex][1];$('lightbox').hidden=false;document.body.style.overflow='hidden';$('lightbox-close').focus({preventScroll:true})}
-  function closeLightbox(){$('lightbox').hidden=true;document.body.style.overflow='';lightReturn?.focus({preventScroll:true})}
+  function showLightbox(i){if($('lightbox').hidden)lightReturn=document.activeElement;lightIndex=(i+art.length)%art.length;$('lightbox-image').src=art[lightIndex][0];$('lightbox-image').alt=art[lightIndex][1];$('mobile-lightbox-count').textContent=`${String(lightIndex+1).padStart(2,'0')} / ${String(art.length).padStart(2,'0')}`;$('mobile-lightbox-progress').style.width=`${(lightIndex+1)/art.length*100}%`;$('lightbox').hidden=false;document.body.style.overflow='hidden';$('lightbox-close').focus({preventScroll:true})}
+  function closeLightbox(){if(matchMedia('(max-width:600px)').matches){const tiles=[...gallery.children];if(tiles[lightIndex])gallery.scrollTo({left:tiles[lightIndex].offsetLeft-tiles[0].offsetLeft,behavior:'instant'});lightReturn=tiles[lightIndex]||lightReturn;}$('lightbox').hidden=true;document.body.style.overflow='';lightReturn?.focus({preventScroll:true})}
+  let lightTouch=null;
+  $('lightbox-image').addEventListener('touchstart',e=>{lightTouch=matchMedia('(max-width:600px)').matches&&e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
+  $('lightbox-image').addEventListener('touchmove',e=>{if(e.touches.length!==1)lightTouch=null},{passive:true});
+  $('lightbox-image').addEventListener('touchcancel',()=>lightTouch=null,{passive:true});
+  $('lightbox-image').addEventListener('touchend',e=>{if(!lightTouch)return;const t=e.changedTouches[0],dx=t.clientX-lightTouch.x,dy=t.clientY-lightTouch.y;lightTouch=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.4){showLightbox(lightIndex+(dx<0?1:-1));}},{passive:true});
   $('lightbox-close').addEventListener('click',closeLightbox);
   $('lightbox-prev').addEventListener('click',()=>showLightbox(lightIndex-1));
   $('lightbox-next').addEventListener('click',()=>showLightbox(lightIndex+1));
