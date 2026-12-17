@@ -1,0 +1,2 @@
+# V6.47 — Project viewers
+Replace the website files in your existing project with the contents of this folder. Keep your existing .git directory. Run through Live Server (not file://). The homepage and About page are unchanged in design. All seven collections use the shared viewer; 2026 uses the 14 recap slides in order, with separate preview and expanded WebP assets. Original gallery artwork is retained. Other collections use optimized previews and original artwork in the lightbox. Test on your phone before deploying.
