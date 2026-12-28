@@ -293,6 +293,13 @@
         "Jose Quinones",
         "assets/gallery-preview/jose-quinones.jpg.webp"
       ]
+    ],
+    "client-commitments": [
+      [
+        "assets/art/zayden-augsburg-commitment.png",
+        "Zayden – Augsburg University Commitment",
+        "assets/gallery-preview/zayden-augsburg-commitment.png.webp"
+      ]
     ]
   },
   "covers": {
@@ -330,6 +337,11 @@
       "Soccer",
       "Personal projects",
       "assets/art/wc-final.jpg"
+    ],
+    "client-commitments": [
+      "Athlete Commitments",
+      "2026",
+      "assets/gallery-preview/zayden-augsburg-commitment.png.webp"
     ]
   },
   "featured": [
@@ -351,72 +363,72 @@
     "client-2026": [
       [
         "assets/recap/slide_01.webp",
-        "Hamline Football 2026 season recap \u2014 slide 1",
+        "Hamline Football 2026 season recap — slide 1",
         "assets/recap/slide_01-preview.webp"
       ],
       [
         "assets/recap/slide_02.webp",
-        "Hamline Football 2026 season recap \u2014 slide 2",
+        "Hamline Football 2026 season recap — slide 2",
         "assets/recap/slide_02-preview.webp"
       ],
       [
         "assets/recap/slide_03.webp",
-        "Hamline Football 2026 season recap \u2014 slide 3",
+        "Hamline Football 2026 season recap — slide 3",
         "assets/recap/slide_03-preview.webp"
       ],
       [
         "assets/recap/slide_04.webp",
-        "Hamline Football 2026 season recap \u2014 slide 4",
+        "Hamline Football 2026 season recap — slide 4",
         "assets/recap/slide_04-preview.webp"
       ],
       [
         "assets/recap/slide_05.webp",
-        "Hamline Football 2026 season recap \u2014 slide 5",
+        "Hamline Football 2026 season recap — slide 5",
         "assets/recap/slide_05-preview.webp"
       ],
       [
         "assets/recap/slide_06.webp",
-        "Hamline Football 2026 season recap \u2014 slide 6",
+        "Hamline Football 2026 season recap — slide 6",
         "assets/recap/slide_06-preview.webp"
       ],
       [
         "assets/recap/slide_07.webp",
-        "Hamline Football 2026 season recap \u2014 slide 7",
+        "Hamline Football 2026 season recap — slide 7",
         "assets/recap/slide_07-preview.webp"
       ],
       [
         "assets/recap/slide_08.webp",
-        "Hamline Football 2026 season recap \u2014 slide 8",
+        "Hamline Football 2026 season recap — slide 8",
         "assets/recap/slide_08-preview.webp"
       ],
       [
         "assets/recap/slide_09.webp",
-        "Hamline Football 2026 season recap \u2014 slide 9",
+        "Hamline Football 2026 season recap — slide 9",
         "assets/recap/slide_09-preview.webp"
       ],
       [
         "assets/recap/slide_10.webp",
-        "Hamline Football 2026 season recap \u2014 slide 10",
+        "Hamline Football 2026 season recap — slide 10",
         "assets/recap/slide_10-preview.webp"
       ],
       [
         "assets/recap/slide_11.webp",
-        "Hamline Football 2026 season recap \u2014 slide 11",
+        "Hamline Football 2026 season recap — slide 11",
         "assets/recap/slide_11-preview.webp"
       ],
       [
         "assets/recap/slide_12.webp",
-        "Hamline Football 2026 season recap \u2014 slide 12",
+        "Hamline Football 2026 season recap — slide 12",
         "assets/recap/slide_12-preview.webp"
       ],
       [
         "assets/recap/slide_13.webp",
-        "Hamline Football 2026 season recap \u2014 slide 13",
+        "Hamline Football 2026 season recap — slide 13",
         "assets/recap/slide_13-preview.webp"
       ],
       [
         "assets/recap/slide_14.webp",
-        "Hamline Football 2026 season recap \u2014 slide 14",
+        "Hamline Football 2026 season recap — slide 14",
         "assets/recap/slide_14-preview.webp"
       ]
     ]
