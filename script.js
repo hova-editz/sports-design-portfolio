@@ -165,7 +165,7 @@
     $('collection-title').textContent=meta[0];
     const isHamline=key==='client-2025'||key==='client-2026';
     $('collection-subtitle').textContent=isHamline?`${meta[1]} · Graphic Design Internship (Seasonal)`:meta[1];
-    $('case-intro').hidden=!isHamline;$('case-metrics').hidden=key!=='client-2026';gallery.classList.toggle('is-seamless',isCase);gallery.classList.toggle('is-basketball',key==='sport-basketball');
+    $('case-intro').hidden=key!=='client-2026';$('case-metrics').hidden=key!=='client-2026';gallery.classList.toggle('is-seamless',isCase);gallery.classList.toggle('is-basketball',key==='sport-basketball');
     $('gallery-label').textContent=isCase?'Season design portfolio':'Selected artwork';
     gallery.replaceChildren();
     items.forEach(([src,label,preview],i)=>{
