@@ -163,8 +163,9 @@
     const items=data.caseStudies?.[key]||data.collections[key];if(!items)return;
     const isCase=!!data.caseStudies?.[key];art=items;const meta=data.covers[key];
     $('collection-title').textContent=meta[0];
-    $('collection-subtitle').textContent=key==='client-2026'?`${meta[1]} · Graphic design internship`:key==='client-2025'?`${meta[1]} · Graphic design`:meta[1];
-    $('case-intro').hidden=!isCase;gallery.classList.toggle('is-seamless',isCase);gallery.classList.toggle('is-basketball',key==='sport-basketball');
+    const isHamline=key==='client-2025'||key==='client-2026';
+    $('collection-subtitle').textContent=isHamline?`${meta[1]} · Graphic Design Internship (Seasonal)`:meta[1];
+    $('case-intro').hidden=!isHamline;$('case-metrics').hidden=key!=='client-2026';gallery.classList.toggle('is-seamless',isCase);gallery.classList.toggle('is-basketball',key==='sport-basketball');
     $('gallery-label').textContent=isCase?'Season design portfolio':'Selected artwork';
     gallery.replaceChildren();
     items.forEach(([src,label,preview],i)=>{
